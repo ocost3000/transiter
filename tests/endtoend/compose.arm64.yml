@@ -1,0 +1,4 @@
+services:
+
+  transiter:
+    platform: linux/arm64

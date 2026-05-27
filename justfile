@@ -25,6 +25,9 @@ docs-preview: docs
 # Run the CI steps. Requires Docker and Postgres. Assumes the Docker image has already been built.
 ci: test _run_e2e lint
 
+# Run the CI steps against the arm64 Docker image. Requires Docker and Postgres. Assumes the arm64 Docker image has already been built.
+ci-arm64: test _run_e2e_arm64 lint
+
 # Run code autoformatters
 fmt:
 	go fmt ./...
@@ -83,4 +86,12 @@ _run_e2e: _require-docker
 	docker compose -f tests/endtoend/compose.yml up --build --detach sourceserver transiter db
 	docker compose -f tests/endtoend/compose.yml up --build --exit-code-from testrunner testrunner  || RESULT=$?
 	docker compose -f tests/endtoend/compose.yml down
+	exit ${RESULT}
+
+_run_e2e_arm64: _require-docker
+	#!/usr/bin/env sh
+	docker compose -f tests/endtoend/compose.yml -f tests/endtoend/compose.arm64.yml down
+	docker compose -f tests/endtoend/compose.yml -f tests/endtoend/compose.arm64.yml up --build --detach sourceserver transiter db
+	docker compose -f tests/endtoend/compose.yml -f tests/endtoend/compose.arm64.yml up --build --exit-code-from testrunner testrunner || RESULT=$?
+	docker compose -f tests/endtoend/compose.yml -f tests/endtoend/compose.arm64.yml down
 	exit ${RESULT}

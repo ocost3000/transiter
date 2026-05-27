@@ -26,13 +26,18 @@ Each build on mainline gets its own specific tag too,
   in case you want to pin to a specific version.
 The tags have one of two forms:
 
-- For _releases_ of version vA.B.C, the tag is `jamespfennell/transiter:vA.B.C`.
+- For _releases_ of version A.B.C, the tag is `jamespfennell/transiter:A.B.C`.
     The available releases are listed on [the GitHub releases page](https://github.com/jamespfennell/transiter/releases).
 
-- For non-release builds on mainline of version vA.B.C, the tag is `jamespfennell/transiter:vA.B.C-beta.buildN`,
+- For non-release builds on mainline of version A.B.C, the tag is `jamespfennell/transiter:A.B.C-beta.buildN`,
     where N is a GitHub build number.
     The easiest way to find a valid tag is to
-    [browse the tags in Docker Hub](https://hub.docker.com/r/jamespfennell/transiter/tages).
+    [browse the tags in Docker Hub](https://hub.docker.com/r/jamespfennell/transiter/tags).
+
+Architecture-specific tags are also available if you need to pin the container architecture explicitly.
+Use `jamespfennell/transiter:latest-amd64` or `jamespfennell/transiter:latest-arm64` for the latest build,
+  and append `-amd64` or `-arm64` to a version tag for a specific build,
+  for example `jamespfennell/transiter:A.B.C-beta.buildN-arm64`.
 
 This is an example Docker compose configuration
   which runs the Transiter Docker image alongside a Postgres Docker image:
